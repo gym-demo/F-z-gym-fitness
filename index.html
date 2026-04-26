@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F Z Gym & Fitness | Best Gym in Rustampura, Surat</title>
+    <meta name="description" content="Join F Z Gym & Fitness in Rustampura, Surat. Expert strength training, cardio, and weight loss programs. Book your free trial today!">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff4d00; /* Energetic Orange-Red */
+            --dark-bg: #0a0a0a;
+            --card-bg: #161616;
+            --text-light: #ffffff;
+            --text-white: #a0a0a0;
+            --accent: #ff4d00;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .nav-link {
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 1px;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background: rgba(0, 0, 0, 0.9) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,77,0, 0.2);
+            transition: all 0.3s;
+        }
+        .navbar-brand {
+            font-size: 1.8rem;
+            color: var(--primary) !important;
+            font-weight: bold;
+        }
+        .nav-link {
+            font-size: 1.2rem;
+            margin: 0 10px;
+            color: white !important;
+            transition: 0.3s;
+        }
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 5rem;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--text-white);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 0;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #e64500;
+            transform: scale(1.05);
+        }
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+            padding: 12px 30px;
+            text-transform: uppercase;
+            border-radius: 0;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn-outline:hover {
+            background: white;
+            color: black;
+        }
+
+        /* --- Sections --- */
+        section { padding: 100px 0; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            font-size: 3.5rem;
+            color: var(--primary);
+        }
+        .section-title p { color: var(--text-white); }
+
+        /* --- Cards --- */
+        .feature-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            height: 100%;
+            border: 1px solid transparent;
+            transition: 0.3s;
+        }
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+        .feature-icon {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* --- Pricing --- */
+        .price-card {
+            background: var(--card-bg);
+            padding: 50px 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #222;
+            transition: 0.3s;
+        }
+        .price-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        .price-card h3 { font-size: 2.5rem; margin-bottom: 20px; }
+        .price-card ul { list-style: none; padding: 0; margin: 30px 0; color: var(--text-white); }
+        .price-card li { margin-bottom: 10px; }
+
+        /* --- Gallery --- */
+        .gallery-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: 0.5s;
+            cursor: pointer;
+        }
+        .gallery-img:hover {
+            filter: grayscale(1);
+            transform: scale(0.98);
+        }
+
+        /* --- Contact --- */
+        .contact-box {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+        }
+        .form-control {
+            background: #222;
+            border: 1px solid #333;
+            color: white;
+            padding: 12px;
+            border-radius: 5px;
+        }
+        .form-control:focus {
+            background: #2a2a2a;
+            border-color: var(--primary);
+            color: white;
+            box-shadow: none;
+        }
+
+        /* --- WhatsApp & Footer --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: 0.3s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        footer {
+            background: #050505;
+            padding: 60px 0 20px;
+            border-top: 1px solid #222;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .section-title h2 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/919879986395" class="whatsapp-float" target="_blank">
+        <i data-lucide="message-circle"></i>
+    </a>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">F Z GYM & FITNESS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#plans">Plans</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="tel:09879986395" class="btn btn-primary btn-sm">Call Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container" data-aos="fade-up">
+            <h1 class="display-1 fw-bold">Train Hard. <span style="color:var(--primary)">Get Strong.</span></h1>
+            <p class="lead">A modern gym in Rustampura, Surat for strength training, cardio, weight loss, muscle gain, and complete fitness transformation.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="#contact" class="btn btn-primary">Book Free Trial</a>
+                <a href="tel:09879986395" class="btn btn-outline">Call: 098799 86395</a>
+            </div>
+            <div class="mt-5 d-none d-md-flex justify-content-center gap-4 text-uppercase opacity-75 small">
+                <span><i data-lucide="check-circle" class="me-1 text-primary"></i> Strength Training</span>
+                <span><i data-lucide="check-circle" class="me-1 text-primary"></i> Cardio</span>
+                <span><i data-lucide="check-circle" class="me-1 text-primary"></i> Personal Training</span>
+                <span><i data-lucide="check-circle" class="me-1 text-primary"></i> Flexible Timings</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070&auto=format&fit=crop" class="img-fluid rounded shadow" alt="Gym Interior">
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0" data-aos="fade-left">
+                    <h2 class="display-4 text-primary">ABOUT F Z GYM & FITNESS</h2>
+                    <p class="lead">Your Ultimate Fitness Destination in Rustampura.</p>
+                    <p>At F Z Gym & Fitness, we believe that fitness is a journey of discipline and transformation. Located in the heart of Surat, we provide a motivational environment designed to push you beyond your limits. Whether you are looking to shed fat, build massive muscle gain, or simply improve your daily energy levels, our gym is equipped with everything you need.</p>
+                    <p>Our focus is on delivering result-oriented training with a supportive community. From beginners to advanced athletes, we provide professional guidance to ensure you reach your fitness goals with confidence.</p>
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <h4 class="text-primary">10+</h4>
+                            <p>Expert Trainers</p>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="text-primary">500+</h4>
+                            <p>Happy Members</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" style="background: #0f0f0f;">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Expert Services</h2>
+                <p>Tailored programs to help you achieve your dream physique.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="feature-card">
+                        <i data-lucide="dumbbell" class="feature-icon" size="48"></i>
+                        <h3>Strength Training</h3>
+                        <p class="small text-white">Build raw power and endurance with our heavy-duty equipment.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="feature-card">
+                        <i data-lucide="heart-pulse" class="feature-icon" size="48"></i>
+                        <h3>Cardio Training</h3>
+                        <p class="small text-white">Boost your heart health and burn calories on modern machines.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="feature-card">
+                        <i data-lucide="user-check" class="feature-icon" size="48"></i>
+                        <h3>Personal Training</h3>
+                        <p class="small text-white">1-on-1 coaching for personalized attention and faster results.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="feature-card">
+                        <i data-lucide="trending-down" class="feature-icon" size="48"></i>
+                        <h3>Weight Loss</h3>
+                        <p class="small text-white">Scientifically designed programs to help you drop the kilos.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3" data-aos="zoom-in">
+                    <div class="feature-card">
+                        <i data-lucide="zap" class="feature-icon" size="48"></i>
+                        <h3>Muscle Gain</h3>
+                        <p class="small text-white">Hypertrophy focused training for peak muscle definition.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3" data-aos="zoom-in">
+                    <div class="feature-card">
+                        <i data-lucide="activity" class="feature-icon" size="48"></i>
+                        <h3>Functional</h3>
+                        <p class="small text-white">Improve mobility and strength for daily life activities.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3" data-aos="zoom-in">
+                    <div class="feature-card">
+                        <i data-lucide="clipboard-list" class="feature-icon" size="48"></i>
+                        <h3>Assessments</h3>
+                        <p class="small text-white">Regular body composition and fitness progress tracking.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3" data-aos="zoom-in">
+                    <div class="feature-card">
+                        <i data-lucide="apple" class="feature-icon" size="48"></i>
+                        <h3>Diet Guidance</h3>
+                        <p class="small text-white">Nutrition plans to complement your hard work in the gym.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans Section -->
+    <section id="plans">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Membership Plans</h2>
+                <p>Choose a plan that fits your fitness commitment.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="price-card">
+                        <h3>Monthly</h3>
+                        <p class="text-primary fw-bold">Entry Level</p>
+                        <ul>
+                            <li>Full Gym Access</li>
+                            <li>Cardio & Strength Zones</li>
+                            <li>Locker Facilities</li>
+                            <li>General Guidance</li>
+                        </ul>
+                        <a href="https://wa.me/919879986395?text=I%20am%20interested%20in%20the%20Monthly%20Plan" class="btn btn-outline w-100">Contact for Price</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="price-card featured">
+                        <div class="badge bg-primary mb-3">Best Value</div>
+                        <h3>Quarterly</h3>
+                        <p class="text-primary fw-bold">Transformation Phase</p>
+                        <ul>
+                            <li>Everything in Monthly</li>
+                            <li>Initial Diet Chart</li>
+                            <li>Workout Schedule</li>
+                            <li>2 Guest Passes</li>
+                        </ul>
+                        <a href="https://wa.me/919879986395?text=I%20am%20interested%20in%20the%20Quarterly%20Plan" class="btn btn-primary w-100">Contact for Price</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="price-card">
+                        <h3>Yearly</h3>
+                        <p class="text-primary fw-bold">Lifestyle Choice</p>
+                        <ul>
+                            <li>Unlimited Gym Access</li>
+                            <li>Priority Support</li>
+                            <li>Detailed Progress Tracking</li>
+                            <li>Major Discount on Renewal</li>
+                        </ul>
+                        <a href="https://wa.me/919879986395?text=I%20am%20interested%20in%20the%20Yearly%20Plan" class="btn btn-outline w-100">Contact for Price</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" style="background: #0f0f0f;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Inside the Zone</h2>
+                <p>Take a look at our facilities and member training sessions.</p>
+            </div>
+            <div class="row g-3">
+                <div class="col-6 col-md-4" data-aos="zoom-in">
+                    <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?q=80&w=2069&auto=format&fit=crop" class="gallery-img" alt="Gym 1">
+                </div>
+                <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop" class="gallery-img" alt="Gym 2">
+                </div>
+                <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=1974&auto=format&fit=crop" class="gallery-img" alt="Gym 3">
+                </div>
+                <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2070&auto=format&fit=crop" class="gallery-img" alt="Gym 4">
+                </div>
+                <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?q=80&w=1921&auto=format&fit=crop" class="gallery-img" alt="Gym 5">
+                </div>
+                <div class="col-6 col-md-4" data-aos="zoom-in" data-aos-delay="500">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop" class="gallery-img" alt="Gym 6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <h2 class="display-5 text-primary">FIND US</h2>
+                    <p class="mb-4">Visit us today for a free tour of the facility.</p>
+                    
+                    <div class="d-flex align-items-center mb-3">
+                        <i data-lucide="map-pin" class="text-primary me-3"></i>
+                        <span>Gonawala House, 1st Floor, Motto Mohallo, Rustampura, Surat, Gujarat 395002</span>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <i data-lucide="phone" class="text-primary me-3"></i>
+                        <a href="tel:09879986395" class="text-white text-decoration-none">098799 86395</a>
+                    </div>
+                    <div class="d-flex align-items-center mb-4">
+                        <i data-lucide="clock" class="text-primary me-3"></i>
+                        <span>Mon - Sat: 5:45 AM – 10:00 PM <br> Sunday: Closed</span>
+                    </div>
+
+                    <div class="ratio ratio-16x9 rounded overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m13!1m11!1m3!1d3720.000000000000!2d72.8315152!3d21.1915671!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1700000000000" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="contact-box shadow">
+                        <h3 class="mb-4">GET A FREE TRIAL</h3>
+                        <form id="leadForm">
+                            <div class="mb-3">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="name" required placeholder="John Doe">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" required placeholder="098799 86395">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Fitness Goal</label>
+                                    <select class="form-select form-control" id="goal">
+                                        <option value="Weight Loss">Weight Loss</option>
+                                        <option value="Muscle Gain">Muscle Gain</option>
+                                        <option value="General Fitness">General Fitness</option>
+                                        <option value="Personal Training">Personal Training</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Message (Optional)</label>
+                                <textarea class="form-control" id="message" rows="4" placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-3">Submit Inquiry</button>
+                        </form>
+                        <div id="formSuccess" class="alert alert-success mt-3 d-none">
+                            Thank you! We will contact you shortly.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h4 class="text-primary mb-3">F Z GYM & FITNESS</h4>
+                    <p class="text-white">The premier fitness destination in Rustampura, Surat. We empower individuals to transform their lives through fitness and health.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="text-white"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="text-white"><i data-lucide="youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="#about" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="#services" class="text-white text-decoration-none">Services</a></li>
+                        <li><a href="#contact" class="text-white text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="mb-3">Our Location</h5>
+                    <p class="text-white small">Gonawala House, 1st Floor, Motto Mohallo, Rustampura, Surat, Gujarat 395002</p>
+                </div>
+                <div class="col-md-3 text-md-end">
+                    <h5 class="mb-3">Hours</h5>
+                    <p class="text-white small">Mon - Sat: 5:45AM - 10PM</p>
+                    <p class="text-white small">Sunday: Closed</p>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary">
+            <div class="text-center text-white small pb-2">
+                &copy; 2024 F Z Gym & Fitness. All Rights Reserved. Designed for Success.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            offset: 100,
+            once: true
+        });
+
+        // Form Submission Logic
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const goal = document.getElementById('goal').value;
+            const msg = document.getElementById('message').value;
+
+            // Simple validation
+            if(name.length < 2 || phone.length < 10) {
+                alert("Please enter a valid name and phone number.");
+                return;
+            }
+
+            // Show success message
+            document.getElementById('leadForm').classList.add('d-none');
+            document.getElementById('formSuccess').classList.remove('d-none');
+
+            // Optional: Redirect to WhatsApp with form data
+            const waText = `Hello F Z Gym, I'm ${name}. I'm interested in ${goal}. My phone is ${phone}. ${msg}`;
+            window.open(`https://wa.me/919879986395?text=${encodeURIComponent(waText)}`, '_blank');
+        });
+
+        // Smooth Scroll Offset Fix for Sticky Nav
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const bodyRect = document.body.getBoundingClientRect().top;
+                    const elementRect = target.getBoundingClientRect().top;
+                    const elementPosition = elementRect - bodyRect;
+                    const offsetPosition = elementPosition - offset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
